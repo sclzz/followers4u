@@ -4,13 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Lily Bouquet — for vania</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       height: 100%;
       background: #000;
-      overflow: hidden;
+      overflow-x: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -44,63 +47,166 @@
       pointer-events: auto;
     }
     .letter-card {
-      width: min(420px, 100%);
-      background: linear-gradient(160deg, rgba(36, 12, 24, 0.96), rgba(14, 6, 11, 0.98));
-      border: 1px solid rgba(250, 98, 168, 0.5);
-      border-radius: 16px;
-      padding: 28px 26px 22px;
-      color: #fff2f8;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 32px rgba(250, 98, 168, 0.15);
+      width: min(430px, 100%);
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 20% 15%, rgba(255, 250, 238, 0.72), transparent 58%),
+        radial-gradient(ellipse at 85% 88%, rgba(168, 132, 86, 0.16), transparent 55%),
+        linear-gradient(168deg, #f5ebd6 0%, #eadbc0 100%);
+      border: 1px solid #cbb793;
+      border-radius: 2px;
+      padding: 0;
+      color: #2f241c;
+      box-shadow:
+        inset 0 0 28px rgba(112, 78, 42, 0.14),
+        0 28px 70px rgba(0, 0, 0, 0.72),
+        0 3px 8px rgba(0, 0, 0, 0.28);
       position: relative;
-      transform: translateY(10px) scale(0.98);
-      transition: transform 0.25s ease;
+      transform: translateY(14px) scale(0.97) rotate(-1.5deg);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .letter-scroll {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 34px 32px 26px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(102, 74, 46, 0.28) transparent;
+    }
+    .letter-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .letter-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: rgba(102, 74, 46, 0.26);
+      border-radius: 999px;
+    }
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(102, 74, 46, 0.26);
+      outline: 1px solid rgba(102, 74, 46, 0.12);
+      outline-offset: -4px;
+      pointer-events: none;
     }
     .modal-backdrop.open .letter-card {
-      transform: translateY(0) scale(1);
+      transform: translateY(0) scale(1) rotate(-0.6deg);
+    }
+    .letter-botanical {
+      position: absolute;
+      right: -12px;
+      bottom: 22px;
+      width: 148px;
+      height: 180px;
+      opacity: 0.17;
+      pointer-events: none;
+      color: #4f593b;
     }
     .letter-title {
-      font-family: "Apple Chancery", "Snell Roundhand", "Brush Script MT", Georgia, cursive;
-      font-size: 28px;
-      color: #ff9ec8;
-      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 31px;
+      color: #7d2e46;
+      margin-bottom: 12px;
     }
     .letter-body {
-      font-size: 13.5px;
-      line-height: 1.75;
-      color: rgba(255, 242, 248, 0.9);
+      position: relative;
+      z-index: 1;
+      font-family: "Caveat", "Segoe Script", "Apple Chancery", cursive;
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: #32261e;
       white-space: pre-line;
       margin-bottom: 20px;
     }
+    .letter-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      border-top: 1px solid rgba(102, 74, 46, 0.2);
+      padding-top: 14px;
+    }
     .letter-sign {
       text-align: right;
-      font-family: "Apple Chancery", "Snell Roundhand", Georgia, cursive;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
       font-size: 18px;
-      color: #fa62a8;
+      color: #7d2e46;
     }
     .letter-close {
       position: absolute;
       top: 12px;
       right: 14px;
+      z-index: 2;
       background: none;
       border: none;
-      color: rgba(255, 242, 248, 0.55);
+      color: rgba(47, 36, 28, 0.45);
       font-size: 20px;
+      line-height: 1;
       cursor: pointer;
       padding: 4px 8px;
+      -webkit-tap-highlight-color: transparent;
     }
-    .letter-close:hover { color: #fff2f8; }
+    .letter-close:hover { color: #2f241c; }
   </style>
 </head>
 <body>
   <canvas id="c"></canvas>
   <div class="modal-backdrop" id="noteModal">
     <div class="letter-card" role="dialog" aria-modal="true">
+      <svg class="letter-botanical" viewBox="0 0 140 180" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M62 172 C64 134, 68 102, 74 68" />
+        <path d="M66 138 C46 130, 34 114, 28 96 C46 104, 58 118, 66 138 Z" />
+        <path d="M69 114 C88 104, 102 88, 108 70 C90 78, 78 94, 69 114 Z" />
+        <path d="M74 68 C58 50, 52 28, 64 12 C74 28, 76 48, 74 68 Z" />
+        <path d="M74 68 C88 48, 106 34, 122 36 C108 52, 92 62, 74 68 Z" />
+        <path d="M74 68 C52 62, 34 48, 22 34 C40 34, 58 46, 74 68 Z" />
+        <path d="M74 68 C94 68, 114 76, 124 90 C106 90, 88 82, 74 68 Z" />
+        <path d="M74 68 C54 74, 38 82, 26 94 C42 94, 60 84, 74 68 Z" />
+        <path d="M74 68 C73 46, 78 30, 84 18" stroke-dasharray="2 2" />
+        <circle cx="85" cy="16" r="2.2" fill="currentColor" />
+      </svg>
       <button class="letter-close" id="closeModal" aria-label="Close">&times;</button>
-      <div class="letter-title">Dear Vania,</div>
-      <div class="letter-body">Just a little digital bouquet that never wilts, made specially for you.
+      <div class="letter-scroll">
+        <div class="letter-title">Dear Vania,</div>
+      <div class="letter-body">Sorry ya, baru bisa ngasih kamu bunga, walaupun kali ini masih dalam bentuk digital.
 
-Hope today brings you gentle moments, warm smiles, and everything good you deserve.</div>
-      <div class="letter-sign">— with love &#9825;</div>
+Mungkin aku kalah sama hts yang kamu kejar2 selama kurang lebih 2 tahun itu, mungkin juga dia udah sering kasih bucket bunga ke kamu, and i know you still not yet enough to move on beacuse you said "he's still a fresh folowers for you''. But i hope this little bouquet can bring a smile to your day and remind that you deserve all the beautiful things in your life.
+
+And who knows? Mungkin suatu hari nanti, kalau kita udah lebih dekat dan udh bisa saling ketemu, kamar kamu bakal punya koleksi bunga sendiri.
+
+Because honestly, I'd love to bring you flowers setiap kali ada kesempatan buat ketemu kamu.
+
+For now, here's a little flower just for you.
+
+once more thing:
+
+hivi said "if you love someone let them know",
+and i said "yeah i like her, but not for now hivi, because her key still on old door",
+
+"Take your time to enjoy this world, this whole world. Don't rush. There's no deadline for figuring everything out. You're allowed to grow at your own pace, you deserve happiness, you deserve peace, genuine love, and countless little moments that make life worth enjoying."
+
+From Selo to Vania Fitri Indriyani. &#9825;</div>
+      <div class="letter-footer">
+        <div class="letter-sign">— made with a little effort, just for you &#9825;</div>
+      </div>
+      </div>
     </div>
   </div>
 
@@ -1030,9 +1136,9 @@ Hope today brings you gentle moments, warm smiles, and everything good you deser
         if (age < 0) continue;
         glow = Math.exp(-age / INTRO_GLOW);
       }
-      if (i >= noteStart && i < noteEnd && closeNote > 0) {
-        const pulse = 0.55 + 0.25 * Math.sin(seconds * 4.0);
-        glow = Math.max(glow, closeNote * pulse);
+      if (i >= noteStart && i < noteEnd && t >= 1) {
+        const pulse = 0.50 + 0.25 * Math.sin(seconds * 4.0);
+        glow = Math.max(glow, pulse);
       }
       const px = x * m00 + y * m10 + z * m20;
       const py = x * m01 + y * m11 + z * m21;
